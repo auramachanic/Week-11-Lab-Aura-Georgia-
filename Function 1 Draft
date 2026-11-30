@@ -15,11 +15,14 @@
 estimate_arrival_rates <- function(data, window_start, window_end, truck = "R", tz = "UTC") {
 
   # input checks
-  if (!is.data.frame(data)) stop("data must be a data frame")
+  if (!is.data.frame(data)) { 
+  stop("data must be a data frame")
   needed <- c("start_station", "end_station", "start_time", "end_time")
-  if (!all(needed %in% names(data)))
+  }
+  if (!all(needed %in% names(data))) {
     stop("data is missing column(s): ",
          paste(setdiff(needed, names(data))))
+         }
 
   win_start <- as.POSIXct(window_start, tz = tz)
   win_end <- as.POSIXct(window_end, tz = tz)
@@ -27,7 +30,8 @@ estimate_arrival_rates <- function(data, window_start, window_end, truck = "R", 
       is.na(win_start) | is.na(win_end)) {
     stop("window_start and window_end must each be a single valid date-time")
     }
-  if (win_end <= win_start) stop("window_end must be after window_start") {
+  if (win_end <= win_start) {
+  stop("window_end must be after window_start") 
   n_days <- as.numeric(difftime(win_end, win_start, units = "days"))
   }
   if (format(win_start, "%H:%M:%S", tz = tz) != "00:00:00" |
