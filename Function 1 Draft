@@ -32,8 +32,8 @@ estimate_arrival_rates <- function(data, window_start, window_end, truck = "R", 
     }
   if (win_end <= win_start) {
   stop("window_end must be after window_start") 
-  n_days <- as.numeric(difftime(win_end, win_start, units = "days"))
   }
+  n_days <- as.numeric(difftime(win_end, win_start, units = "days"))
   if (format(win_start, "%H:%M:%S", tz = tz) != "00:00:00" |
       abs(n_days - round(n_days)) > 1e-8) {
     stop("window must start at midnight and cover a whole number of days")
