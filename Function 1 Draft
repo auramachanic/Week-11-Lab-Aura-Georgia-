@@ -17,8 +17,8 @@ estimate_arrival_rates <- function(data, window_start, window_end, truck = "R", 
   # input checks
   if (!is.data.frame(data)) { 
   stop("data must be a data frame")
-  needed <- c("start_station", "end_station", "start_time", "end_time")
   }
+  needed <- c("start_station", "end_station", "start_time", "end_time")
   if (!all(needed %in% names(data))) {
     stop("data is missing column(s): ",
          paste(setdiff(needed, names(data))))
